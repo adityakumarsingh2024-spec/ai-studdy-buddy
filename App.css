@@ -1,0 +1,499 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ================================
+   THEME: Dark & Light Mode
+   ================================ */
+.app.dark {
+  background: #0f0f1a;
+  color: #e2e2e2;
+}
+
+.app.light {
+  background: #f5f5f5;
+  color: #1a1a2e;
+}
+
+.app {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* ================================
+   HEADER
+   ================================ */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 1.1rem;
+  opacity: 0.6;
+  font-weight: 300;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.dark .theme-toggle {
+  background: #1a1a2e;
+  color: #e2e2e2;
+  border: 1px solid #2a2a4a;
+}
+
+.light .theme-toggle {
+  background: white;
+  color: #1a1a2e;
+  border: 1px solid #ddd;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+}
+
+/* ================================
+   INPUT SECTION
+   ================================ */
+.input-section {
+  margin-bottom: 30px;
+}
+
+.notes-input {
+  width: 100%;
+  padding: 20px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  resize: vertical;
+  outline: none;
+  transition: all 0.3s;
+  line-height: 1.6;
+}
+
+.dark .notes-input {
+  background: #1a1a2e;
+  border-color: #2a2a4a;
+  color: #e2e2e2;
+}
+
+.light .notes-input {
+  background: white;
+  border-color: #ddd;
+  color: #1a1a2e;
+}
+
+.notes-input:focus {
+  border-color: #667eea;
+}
+
+.dark .notes-input::placeholder {
+  color: #555;
+}
+
+.light .notes-input::placeholder {
+  color: #aaa;
+}
+
+/* ================================
+   BUTTONS
+   ================================ */
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-flashcard {
+  background: linear-gradient(135deg, #667eea, #5a6fd6);
+  color: white;
+}
+
+.btn-summary {
+  background: linear-gradient(135deg, #f093fb, #c471ed);
+  color: white;
+}
+
+.btn-quiz {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #0f0f1a;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================================
+   LOADING
+   ================================ */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #667eea;
+  font-size: 1.1rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #2a2a4a;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ================================
+   RESULT SECTION
+   ================================ */
+.result-section {
+  border-radius: 16px;
+  padding: 24px;
+  animation: fadeIn 0.4s ease;
+}
+
+.dark .result-section {
+  background: #1a1a2e;
+  border: 2px solid #2a2a4a;
+}
+
+.light .result-section {
+  background: white;
+  border: 2px solid #e0e0e0;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.result-header h2 {
+  font-size: 1.3rem;
+  color: #667eea;
+}
+
+.result-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dark .action-btn {
+  background: #2a2a4a;
+  color: #e2e2e2;
+}
+
+.light .action-btn {
+  background: #f0f0f0;
+  color: #1a1a2e;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+  background: #667eea;
+  color: white;
+}
+
+.result-content {
+  line-height: 1.8;
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+}
+
+/* ================================
+   FLASHCARDS
+   ================================ */
+.flashcards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.flashcard {
+  height: 200px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.dark .flashcard-front {
+  background: linear-gradient(135deg, #2a2a4a, #1e1e3a);
+  border: 1px solid #3a3a5a;
+}
+
+.light .flashcard-front {
+  background: linear-gradient(135deg, #f8f9ff, #eef0ff);
+  border: 1px solid #ddd;
+}
+
+.flashcard-back {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.card-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.flashcard-front p,
+.flashcard-back p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.flip-hint {
+  font-size: 0.75rem;
+  opacity: 0.4;
+  margin-top: 12px;
+}
+
+/* ================================
+   QUIZ
+   ================================ */
+.quiz-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.quiz-question h3 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-option {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dark .quiz-option {
+  background: #2a2a4a;
+  color: #e2e2e2;
+}
+
+.light .quiz-option {
+  background: #f0f0f5;
+  color: #1a1a2e;
+}
+
+.quiz-option:hover:not(:disabled) {
+  transform: translateX(4px);
+  background: #667eea;
+  color: white;
+}
+
+.option-letter {
+  font-weight: 700;
+  min-width: 24px;
+}
+
+.quiz-option.correct {
+  background: #2ecc71 !important;
+  color: white !important;
+}
+
+.quiz-option.wrong {
+  background: #e74c3c !important;
+  color: white !important;
+}
+
+.quiz-option.dimmed {
+  opacity: 0.4;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+/* ================================
+   QUIZ SCORE
+   ================================ */
+.quiz-score {
+  text-align: center;
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  animation: fadeIn 0.5s ease;
+}
+
+.quiz-score h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.quiz-score p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* ================================
+   ANIMATIONS
+   ================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    min-width: 100%;
+  }
+
+  .app {
+    padding: 20px 16px;
+  }
+
+  .theme-toggle {
+    position: static;
+    margin-top: 16px;
+  }
+
+  .result-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .flashcards-grid {
+    grid-template-columns: 1fr;
+  }
+}
